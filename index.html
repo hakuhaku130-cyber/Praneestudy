@@ -1,0 +1,1968 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Praneesh — Focus &amp; Study Flow</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.35);
+    }
+
+    html,
+    body {
+      background-color: #02040a;
+      color: #f4f7fd;
+      min-height: 100vh;
+      font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    body.hi-only-phase .design-layer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+
+    body.design-ready .design-layer {
+      opacity: 1;
+      transition: opacity 0.65s ease;
+    }
+
+    /* =========================================================================
+       INTRO SEQUENCE: 1) HI  2) LONGER "NEENGA HI SOLLA MAATINGLA?"  3) LONGER PURPOSE 2x BLINK
+       ========================================================================= */
+    #introSequenceStage {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(2, 4, 10, 0.98) 74%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+      cursor: pointer;
+    }
+
+    #introSequenceStage.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .solo-line-box {
+      display: none;
+      position: relative;
+      padding: 22px 26px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.56), rgba(4, 7, 17, 0.78));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow:
+        0 0 36px rgba(56, 189, 248, 0.16),
+        0 0 64px rgba(192, 132, 252, 0.12);
+      text-align: center;
+      max-width: 390px;
+      width: 100%;
+    }
+
+    .solo-line-box.is-shown {
+      display: block;
+      animation: soloPopIn 0.45s ease-out;
+    }
+
+    @keyframes soloPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .praneesh-hi-text {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+      font-size: clamp(27px, 7vw, 38px);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.8px;
+      line-height: 1.32;
+      background: linear-gradient(90deg, #7dd3fc, #e879f9, #fde047, #6ee7b7, #7dd3fc);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.25));
+      animation: hiGradientFlow 3.2s linear infinite;
+    }
+
+    .ask-hi-text {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+      font-size: clamp(23px, 6.2vw, 32px);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.35;
+      color: #fde047;
+      text-shadow: 0 0 18px rgba(253, 224, 71, 0.35);
+    }
+
+    @keyframes hiGradientFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 220% 50%;
+      }
+    }
+
+    .purpose-blink-card {
+      display: none;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      padding: 30px 22px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(15, 25, 52, 0.94), rgba(6, 10, 22, 0.97));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), 0 0 36px rgba(56, 189, 248, 0.22);
+      cursor: default;
+    }
+
+    .purpose-blink-card.is-shown {
+      display: block;
+      animation: soloPopIn 0.45s ease-out;
+    }
+
+    .purpose-title-blink {
+      display: inline-block;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #38bdf8;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .purpose-title-blink.blink-twice {
+      animation: titleBlinkTwice 1.2s ease-in-out 2;
+    }
+
+    @keyframes titleBlinkTwice {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      }
+      50% {
+        opacity: 0.18;
+        transform: scale(0.95);
+        box-shadow: none;
+      }
+    }
+
+    .short-why-text {
+      font-size: 15px;
+      line-height: 1.62;
+      color: #f1f5f9;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       SUN (4s) -> MOON (4s) SKY CYCLE
+       ========================================================================= */
+    .celestial-sky {
+      position: fixed;
+      top: -12px;
+      right: -12px;
+      width: 176px;
+      height: 176px;
+      z-index: 10000;
+      pointer-events: none;
+    }
+
+    #skySun,
+    #skyMoon {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    #skySun.is-hidden,
+    #skyMoon.is-hidden {
+      opacity: 0;
+      transform: scale(0.86) rotate(-14deg);
+    }
+
+    #skySun.is-visible,
+    #skyMoon.is-visible {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .sun-rays {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(253, 224, 71, 0.34) 0deg 8deg,
+        rgba(251, 146, 60, 0.0) 8deg 24deg
+      );
+      -webkit-mask-image: radial-gradient(circle, transparent 34%, #000 54%, transparent 76%);
+      mask-image: radial-gradient(circle, transparent 34%, #000 54%, transparent 76%);
+      animation: sunSpin 26s linear infinite;
+    }
+
+    .sun-corona {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 237, 130, 0.58) 0%,
+        rgba(251, 146, 60, 0.25) 50%,
+        rgba(234, 88, 12, 0.0) 78%
+      );
+      animation: sunBreath 4.5s ease-in-out infinite;
+    }
+
+    .sun-orb {
+      position: absolute;
+      top: 46px;
+      right: 46px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fef08a 34%, #f59e0b 75%, #ea580c 100%);
+      box-shadow:
+        0 0 28px rgba(254, 240, 138, 0.92),
+        0 0 64px rgba(245, 158, 11, 0.58);
+      animation: sunPulse 4.5s ease-in-out infinite;
+    }
+
+    .moon-halo {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(186, 230, 253, 0.42) 0%,
+        rgba(129, 140, 248, 0.18) 52%,
+        rgba(129, 140, 248, 0.0) 78%
+      );
+      animation: sunBreath 4.5s ease-in-out infinite;
+    }
+
+    .moon-orb {
+      position: absolute;
+      top: 48px;
+      right: 48px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 28% 28%, #ffffff 0%, #e0f2fe 48%, #bae6fd 82%, #7dd3fc 100%);
+      box-shadow:
+        0 0 24px rgba(224, 242, 254, 0.9),
+        0 0 58px rgba(125, 211, 252, 0.5);
+      overflow: hidden;
+      animation: sunPulse 4.5s ease-in-out infinite;
+    }
+
+    .moon-crater-a {
+      position: absolute;
+      top: 14px;
+      left: 34px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.28);
+    }
+
+    .moon-crater-b {
+      position: absolute;
+      top: 35px;
+      left: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.24);
+    }
+
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes sunBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.86; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* =========================================================================
+       RAINBOW & COLOUR-SHIFTING VISIBLE MOUNTAINS + TREES
+       ========================================================================= */
+    .bottom-rainbow-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%);
+      width: min(94vw, 540px);
+      height: 155px;
+      z-index: 2;
+      pointer-events: none;
+      animation: rainbowComeGo 7.5s ease-in-out infinite;
+    }
+
+    .rainbow-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.25));
+    }
+
+    @keyframes rainbowComeGo {
+      0%, 100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px) scale(0.96);
+      }
+      35%, 65% {
+        opacity: 0.88;
+        transform: translateX(-50%) translateY(0px) scale(1);
+      }
+    }
+
+    .cold-landscape {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 205px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 -6px 18px rgba(56, 189, 248, 0.22));
+    }
+
+    .cold-landscape svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mtn-color-shift {
+      animation: mountainHueCycle 8s ease-in-out infinite;
+    }
+
+    .mtn-color-shift-alt {
+      animation: mountainHueCycleAlt 8s ease-in-out infinite;
+    }
+
+    @keyframes mountainHueCycle {
+      0%, 100% { filter: hue-rotate(0deg) saturate(1.35) brightness(1.18); }
+      33% { filter: hue-rotate(95deg) saturate(1.45) brightness(1.22); }
+      66% { filter: hue-rotate(210deg) saturate(1.4) brightness(1.18); }
+    }
+
+    @keyframes mountainHueCycleAlt {
+      0%, 100% { filter: hue-rotate(45deg) saturate(1.3) brightness(1.15); }
+      50% { filter: hue-rotate(175deg) saturate(1.45) brightness(1.22); }
+    }
+
+    /* =========================================================================
+       SMOKE TENDRILS & ROAMING COLOUR DOTS
+       ========================================================================= */
+    #smokeCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      filter: blur(2.6px);
+    }
+
+    .dots-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .color-dot {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      animation: dotRoamPulse var(--dur, 2.2s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes dotRoamPulse {
+      0% { opacity: 0.2; transform: translate(0px, 0px) scale(0.8); }
+      25% { opacity: 1; transform: translate(var(--dx1, 14px), var(--dy1, -12px)) scale(1.35); }
+      50% { opacity: 0.24; transform: translate(var(--dx2, -12px), var(--dy2, 14px)) scale(0.85); }
+      75% { opacity: 1; transform: translate(var(--dx3, 10px), var(--dy3, 10px)) scale(1.3); }
+      100% { opacity: 0.2; transform: translate(0px, 0px) scale(0.8); }
+    }
+
+    /* =========================================================================
+       SPOTLIGHT & MAIN CARD
+       ========================================================================= */
+    #wakeupSpotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9500;
+      background-color: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .spotlight-card {
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      padding: 24px 20px;
+      border-radius: 26px;
+      background: rgba(13, 21, 44, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
+    }
+
+    .spotlight-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #34d399;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    #spotlightMsg {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+
+    .stage-shell {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 62px 16px 145px;
+    }
+
+    #mainCard {
+      position: relative;
+      z-index: 25;
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(
+        165deg,
+        rgba(17, 27, 56, 0.62) 0%,
+        rgba(7, 11, 24, 0.56) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.55),
+        0 0 26px rgba(99, 102, 241, 0.14);
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #stageChip {
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    #todayDateLabel {
+      font-size: 11px;
+      color: #e2e8f0;
+      background-color: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1,
+    h2 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .preset-chip {
+      position: relative;
+      z-index: 30;
+      border: 1px solid rgba(253, 224, 71, 0.36);
+      background-color: rgba(253, 224, 71, 0.1);
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .preset-chip:hover {
+      background-color: rgba(253, 224, 71, 0.22);
+    }
+
+    .underline-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .time-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .line-input,
+    .line-select {
+      background-color: rgba(15, 23, 42, 0.42);
+      border: none;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      font-size: 15px;
+      padding: 8px 6px;
+      outline: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .line-input {
+      width: 100%;
+    }
+
+    .time-num {
+      width: 62px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .time-sep {
+      font-size: 16px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .ampm-select {
+      padding: 8px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .line-input:focus,
+    .line-select:focus {
+      border-bottom-color: #38bdf8;
+    }
+
+    .line-input::placeholder {
+      color: rgba(226, 232, 240, 0.62);
+      font-size: 13px;
+    }
+
+    .btn {
+      position: relative;
+      z-index: 30;
+      display: inline-block;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      opacity: 0.84;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-warm {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-ghost {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .wakeup-timer-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(253, 224, 71, 0.06);
+      border: 1px solid rgba(253, 224, 71, 0.24);
+      text-align: center;
+    }
+
+    #wakeupTimerStatus {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 4px;
+    }
+
+    #wakeupCountdownDisplay {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      margin: 4px 0 10px;
+    }
+
+    .wakeup-timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 8px;
+    }
+
+    .link-btn {
+      position: relative;
+      z-index: 30;
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px 2px;
+      touch-action: manipulation;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #f8fafc;
+    }
+
+    .feedback-box.is-warn {
+      background-color: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .wakeup-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background-color: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      font-size: 12.5px;
+      color: #f0f9ff;
+      margin-bottom: 16px;
+    }
+
+    .timer-panel {
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    #activeStepLabel {
+      font-size: 13px;
+      color: #7dd3fc;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    #countdownDisplay {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 6px 0 12px;
+      color: #ffffff;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    #finishPromptLabel {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    #finishPromptLabel.is-celebrate {
+      font-size: 14px;
+      color: #6ee7b7;
+      text-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+
+    .status-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    #finishBtn {
+      position: relative;
+      z-index: 30;
+      padding: 13px 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background-color: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+      opacity: 0.55;
+      cursor: not-allowed;
+      touch-action: manipulation;
+    }
+
+    #finishBtn.is-ready {
+      cursor: pointer;
+      opacity: 1;
+      font-size: 15.5px;
+      padding: 14px 14px;
+      border: 2px solid #34d399;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.42), rgba(5, 150, 105, 0.36));
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.55);
+      animation: finishPopPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes finishPopPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    #finishBtn.is-done {
+      cursor: default;
+      opacity: 1;
+      font-size: 14px;
+      padding: 13px 12px;
+      background-color: #10b981;
+      border-color: #34d399;
+      color: #03150e;
+      box-shadow: none;
+      animation: none;
+    }
+
+    #notYetBox {
+      padding: 13px 10px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background-color: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #notYetBox.is-active {
+      cursor: pointer;
+      background-color: rgba(100, 116, 139, 0.34);
+      border-color: rgba(148, 163, 184, 0.55);
+      color: #ffffff;
+    }
+
+    #retryRow {
+      margin-top: 12px;
+      display: none;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #retryMinutesInput {
+      width: 76px;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 14px;
+    }
+
+    #completedList {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .completed-item {
+      font-size: 12px;
+      color: #a7f3d0;
+      background-color: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 7px 11px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body class="hi-only-phase">
+  <!-- INTRO SEQUENCE: 1) HI  2) LONGER "NEENGA HI SOLLA MAATINGLA?"  3) LONGER PURPOSE 2x BLINK -->
+  <div id="introSequenceStage">
+    <div id="stepHiAlone" class="solo-line-box is-shown">
+      <div class="praneesh-hi-text">Praneesh says 'Hi' to everyone!</div>
+    </div>
+
+    <div id="stepAskHiAlone" class="solo-line-box">
+      <div class="ask-hi-text">Neenga Hi solla maatingla?</div>
+    </div>
+
+    <div id="stepPurposeBlink" class="purpose-blink-card">
+      <div id="purposeBlinkTitle" class="purpose-title-blink">App Purpose</div>
+      <p class="short-why-text">
+        Track your wake-up, stay locked into 25-minute focus sprints, and unlock Finish once the clock hits zero.
+      </p>
+      <button type="button" class="btn btn-primary" id="enterFromPurposeBtn">
+        Start Now
+      </button>
+    </div>
+  </div>
+
+  <div id="wakeupSpotlight" class="design-layer">
+    <div class="spotlight-card">
+      <div class="spotlight-tag">Wake-Up Check-In</div>
+      <div id="spotlightMsg">Awesome! You woke up early.</div>
+    </div>
+  </div>
+
+  <div class="celestial-sky design-layer" aria-hidden="true">
+    <div id="skySun" class="is-visible">
+      <div class="sun-rays"></div>
+      <div class="sun-corona"></div>
+      <div class="sun-orb"></div>
+    </div>
+    <div id="skyMoon" class="is-hidden">
+      <div class="moon-halo"></div>
+      <div class="moon-orb">
+        <span class="moon-crater-a"></span>
+        <span class="moon-crater-b"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-rainbow-wrap design-layer" aria-hidden="true">
+    <svg class="rainbow-svg" viewBox="0 0 600 180" preserveAspectRatio="none">
+      <path d="M 35 170 A 265 145 0 0 1 565 170" fill="none" stroke="rgba(248, 113, 113, 0.68)" stroke-width="10" />
+      <path d="M 45 170 A 255 137 0 0 1 555 170" fill="none" stroke="rgba(251, 146, 60, 0.68)" stroke-width="10" />
+      <path d="M 55 170 A 245 129 0 0 1 545 170" fill="none" stroke="rgba(250, 204, 21, 0.68)" stroke-width="10" />
+      <path d="M 65 170 A 235 121 0 0 1 535 170" fill="none" stroke="rgba(52, 211, 153, 0.68)" stroke-width="10" />
+      <path d="M 75 170 A 225 113 0 0 1 525 170" fill="none" stroke="rgba(56, 189, 248, 0.75)" stroke-width="10" />
+      <path d="M 85 170 A 215 105 0 0 1 515 170" fill="none" stroke="rgba(129, 140, 248, 0.72)" stroke-width="10" />
+      <path d="M 95 170 A 205 97 0 0 1 505 170" fill="none" stroke="rgba(192, 132, 252, 0.68)" stroke-width="10" />
+    </svg>
+  </div>
+
+  <div class="cold-landscape design-layer" aria-hidden="true">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="mtnMist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.14" />
+        </linearGradient>
+        <linearGradient id="cragDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="55%" stop-color="#6366f1" />
+          <stop offset="100%" stop-color="#c084fc" />
+        </linearGradient>
+        <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f0f9ff" />
+          <stop offset="50%" stop-color="#38bdf8" />
+          <stop offset="100%" stop-color="#2563eb" />
+        </linearGradient>
+        <linearGradient id="backRangeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.78" />
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#f472b6" stop-opacity="0.78" />
+        </linearGradient>
+      </defs>
+
+      <g class="mtn-color-shift-alt">
+        <path d="M 0 220 L 0 128 L 68 86 L 112 112 L 175 54 L 225 98 L 285 134 L 365 78 L 430 120 L 520 152 L 520 220 Z" fill="url(#backRangeGrad)" />
+        <path d="M 640 220 L 735 94 L 795 122 L 875 48 L 932 92 L 1015 64 L 1085 106 L 1200 76 L 1200 220 Z" fill="url(#backRangeGrad)" />
+      </g>
+
+      <g class="mtn-color-shift">
+        <path d="M 480 220 L 645 92 L 682 114 L 725 26 L 754 84 L 776 36 L 802 94 L 832 56 L 866 130 L 970 220 Z" fill="url(#cragDark)" />
+        <path d="M 725 26 L 754 84 L 736 100 L 716 70 Z" fill="#fef08a" opacity="0.95" />
+        <path d="M 776 36 L 802 94 L 784 108 L 768 74 Z" fill="#f0f9ff" opacity="0.96" />
+        <path d="M 832 56 L 866 130 L 844 138 L 822 92 Z" fill="#6ee7b7" opacity="0.9" />
+        <path d="M 645 92 L 682 114 L 658 142 L 622 142 Z" fill="#93c5fd" opacity="0.65" />
+
+        <path d="M 0 220 L 0 148 Q 170 104 355 126 Q 520 146 675 108 Q 825 74 995 136 Q 1110 172 1200 146 L 1200 220 Z" fill="url(#snowRidge)" />
+        <path d="M 230 126 Q 445 142 665 110 Q 815 88 965 140 Q 810 118 650 138 Q 440 166 230 126 Z" fill="#1e1b4b" opacity="0.62" />
+
+        <polygon points="295,128 318,116 338,130 314,138" fill="#0f172a" opacity="0.88" />
+        <polygon points="565,120 592,106 612,122 585,130" fill="#0f172a" opacity="0.88" />
+
+        <g fill="#090d16">
+          <polygon points="34,174 46,142 58,174" />
+          <polygon points="30,184 46,152 62,184" />
+          <polygon points="78,176 89,147 100,176" />
+          <polygon points="145,172 158,138 171,172" />
+          <polygon points="140,183 158,148 176,183" />
+          <polygon points="415,178 427,148 439,178" />
+          <polygon points="462,175 475,142 488,175" />
+          <polygon points="457,186 475,152 493,186" />
+          <polygon points="740,176 753,144 766,176" />
+          <polygon points="786,174 800,138 814,174" />
+          <polygon points="780,186 800,150 820,186" />
+          <polygon points="1035,178 1048,146 1061,178" />
+          <polygon points="1088,174 1102,140 1116,174" />
+          <polygon points="1082,186 1102,150 1122,186" />
+        </g>
+      </g>
+
+      <rect x="0" y="0" width="1200" height="220" fill="url(#mtnMist)" />
+    </svg>
+  </div>
+
+  <canvas id="smokeCanvas" class="design-layer"></canvas>
+  <div class="dots-layer design-layer" id="dotsLayer"></div>
+
+  <div class="stage-shell design-layer">
+    <div id="mainCard">
+      <div class="top-bar">
+        <span id="stageChip">Step 1 · Wake-Up</span>
+        <span id="todayDateLabel">Today</span>
+      </div>
+
+      <div id="wakeupStage">
+        <h1>Wake-Up Check</h1>
+        <p class="subtitle">Target is 5:00 AM. Pick a quick time, run the wake-up timer, or log your wake-up.</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-h="04" data-m="00" data-ap="AM">4:00 AM</button>
+          <button type="button" class="preset-chip" data-h="04" data-m="30" data-ap="AM">4:30 AM</button>
+          <button type="button" class="preset-chip" data-h="05" data-m="00" data-ap="AM">5:00 AM</button>
+          <button type="button" class="preset-chip" data-h="05" data-m="30" data-ap="AM">5:30 AM</button>
+        </div>
+
+        <div class="underline-row">
+          <div class="field">
+            <label for="wakeupHourInput">Wake-Up Time (HH : MM : AM/PM)</label>
+            <div class="time-picker-row">
+              <input type="number" id="wakeupHourInput" class="line-input time-num" min="1" max="12" value="05" />
+              <span class="time-sep">:</span>
+              <input type="number" id="wakeupMinInput" class="line-input time-num" min="0" max="59" value="00" />
+              <select id="wakeupAmPmInput" class="line-select ampm-select">
+                <option value="AM" selected>AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="saveWakeupBtn">
+            Log &amp; Continue
+          </button>
+        </div>
+
+        <div class="wakeup-timer-box">
+          <div id="wakeupTimerStatus">Wake-Up Countdown Timer</div>
+          <div id="wakeupCountdownDisplay">00:00:00</div>
+          <div class="wakeup-timer-actions">
+            <button type="button" class="btn btn-warm" id="startWakeupTimerBtn">
+              Start Wake-Up Timer
+            </button>
+            <button type="button" class="btn btn-ghost" id="pauseWakeupTimerBtn">
+              Pause
+            </button>
+            <button type="button" class="btn btn-ghost" id="awakeNowBtn">
+              I'm Awake!
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="wakeupPreviewBox">
+          Selected: 05:00 AM — Great! Right on schedule.
+        </div>
+
+        <div class="action-links">
+          <button type="button" class="link-btn" id="skipWakeupBtn">
+            Skip today's check
+          </button>
+          <button type="button" class="link-btn" id="resetTodayBtn1">
+            Reset today
+          </button>
+        </div>
+      </div>
+
+      <div id="studyStage" style="display: none;">
+        <h2>Study Plan &amp; Timer</h2>
+
+        <div class="wakeup-banner">
+          <span id="wakeupSummaryText">Wake-up logged for today.</span>
+          <button type="button" class="link-btn" id="resetTodayBtn2">
+            Reset today
+          </button>
+        </div>
+
+        <div class="underline-row">
+          <div class="field" style="flex: 1.5;">
+            <label for="stepNameInput">Next Step</label>
+            <input type="text" id="stepNameInput" class="line-input" placeholder="e.g., Physics notes / C coding" />
+          </div>
+          <div class="field" style="flex: 0.8; min-width: 84px;">
+            <label for="stepMinutesInput">Minutes</label>
+            <input type="number" id="stepMinutesInput" class="line-input" min="1" max="240" value="25" />
+          </div>
+          <button type="button" class="btn btn-primary" id="startStepBtn">
+            Start
+          </button>
+        </div>
+
+        <div class="timer-panel">
+          <div id="activeStepLabel">Ready for your next step</div>
+          <div id="countdownDisplay">25:00</div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn-ghost" id="pauseResumeBtn">
+              Pause
+            </button>
+            <button type="button" class="btn btn-warm" id="restartTimerBtn">
+              Restart
+            </button>
+          </div>
+
+          <div id="finishPromptLabel">Finish unlocks only after full minutes complete (00:00)</div>
+
+          <div class="status-pair">
+            <button type="button" id="finishBtn" disabled>
+              Finish
+            </button>
+            <div id="notYetBox">
+              Not yet
+            </div>
+          </div>
+
+          <div class="feedback-box" id="timerFeedback" style="display: none;"></div>
+
+          <div id="retryRow">
+            <input type="number" id="retryMinutesInput" class="line-input" min="1" max="240" value="15" />
+            <button type="button" class="btn btn-primary" id="retryBtn">
+              Take Another Shot
+            </button>
+          </div>
+
+          <div id="completedList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var introStep = 0; // 0 = Hi, 1 = Neenga Hi solla maatingla?, 2 = Purpose 2x blink, 3 = App ready
+      var introTimer = null;
+      var introFinished = false;
+
+      function clearIntroTimer() {
+        if (introTimer) {
+          clearTimeout(introTimer);
+          introTimer = null;
+        }
+      }
+
+      function renderIntroStep(stepNum) {
+        if (introFinished) return;
+        clearIntroTimer();
+        introStep = stepNum;
+
+        var hiBox = document.getElementById("stepHiAlone");
+        var askBox = document.getElementById("stepAskHiAlone");
+        var purposeBox = document.getElementById("stepPurposeBlink");
+        var blinkTitle = document.getElementById("purposeBlinkTitle");
+
+        if (hiBox) hiBox.className = "solo-line-box";
+        if (askBox) askBox.className = "solo-line-box";
+        if (purposeBox) purposeBox.className = "purpose-blink-card";
+
+        if (stepNum === 0) {
+          if (hiBox) hiBox.className = "solo-line-box is-shown";
+          introTimer = setTimeout(function () {
+            renderIntroStep(1);
+          }, 2200);
+        } else if (stepNum === 1) {
+          if (askBox) askBox.className = "solo-line-box is-shown";
+          introTimer = setTimeout(function () {
+            renderIntroStep(2);
+          }, 4200);
+        } else if (stepNum === 2) {
+          if (purposeBox) purposeBox.className = "purpose-blink-card is-shown";
+          if (blinkTitle) {
+            blinkTitle.classList.remove("blink-twice");
+            void blinkTitle.offsetWidth;
+            blinkTitle.classList.add("blink-twice");
+          }
+          introTimer = setTimeout(function () {
+            finishIntroAndShowDesign();
+          }, 10500);
+        } else {
+          finishIntroAndShowDesign();
+        }
+      }
+
+      function finishIntroAndShowDesign() {
+        if (introFinished) return;
+        introFinished = true;
+        introStep = 3;
+        clearIntroTimer();
+
+        document.body.classList.remove("hi-only-phase");
+        document.body.classList.add("design-ready");
+
+        var introStage = document.getElementById("introSequenceStage");
+        if (introStage) {
+          introStage.classList.add("is-fading");
+          setTimeout(function () {
+            introStage.style.display = "none";
+          }, 520);
+        }
+      }
+
+      // Tap anywhere on intro stage (outside Start Now button) advances step immediately
+      var introStageEl = document.getElementById("introSequenceStage");
+      if (introStageEl) {
+        introStageEl.addEventListener("click", function (e) {
+          if (introFinished) return;
+          if (e.target && e.target.id === "enterFromPurposeBtn") return;
+          if (introStep < 2) {
+            renderIntroStep(introStep + 1);
+          } else {
+            finishIntroAndShowDesign();
+          }
+        });
+      }
+
+      // Start step 0 ("Praneesh says 'Hi' to everyone!")
+      renderIntroStep(0);
+
+      var showSunPhase = true;
+      function toggleSunMoon() {
+        var sunEl = document.getElementById("skySun");
+        var moonEl = document.getElementById("skyMoon");
+        showSunPhase = !showSunPhase;
+        if (sunEl && moonEl) {
+          if (showSunPhase) {
+            sunEl.className = "is-visible";
+            moonEl.className = "is-hidden";
+          } else {
+            sunEl.className = "is-hidden";
+            moonEl.className = "is-visible";
+          }
+        }
+      }
+      setInterval(toggleSunMoon, 4000);
+
+      function padTwo(num) {
+        return num < 10 ? "0" + num : "" + num;
+      }
+
+      function getDayKey() {
+        var now = new Date();
+        return now.getFullYear() + "-" + padTwo(now.getMonth() + 1) + "-" + padTwo(now.getDate());
+      }
+
+      var memRec = null;
+      var dayStamp = getDayKey();
+      var saveKey = "dawn_focus_wakeup_" + dayStamp;
+
+      var wakeupSecsLeft = 0;
+      var wakeupLoop = null;
+      var wakeupRunning = false;
+
+      var taskLabel = "Focus Session";
+      var totalSecs = 1500;
+      var leftSecs = 1500;
+      var timerLoop = null;
+      var isRunning = false;
+      var isDone = false;
+      var timerEndedPrompt = false;
+      var sessionCompleted = false;
+
+      function writeStore(rec) {
+        memRec = rec;
+        try {
+          if (window.localStorage) window.localStorage.setItem(saveKey, JSON.stringify(rec));
+        } catch (e) {}
+      }
+
+      function readStore() {
+        try {
+          if (window.localStorage) {
+            var raw = window.localStorage.getItem(saveKey);
+            if (raw) return JSON.parse(raw);
+          }
+        } catch (e) {}
+        return memRec;
+      }
+
+      function clearStore() {
+        memRec = null;
+        try {
+          if (window.localStorage) window.localStorage.removeItem(saveKey);
+        } catch (e) {}
+      }
+
+      function flashMainCard() {
+        var card = document.getElementById("mainCard");
+        if (!card) return;
+        card.style.borderColor = "#38bdf8";
+        card.style.boxShadow = "0 20px 48px rgba(0, 0, 0, 0.58), 0 0 32px rgba(56, 189, 248, 0.34)";
+        setTimeout(function () {
+          card.style.borderColor = "rgba(125, 211, 252, 0.22)";
+          card.style.boxShadow = "0 20px 48px rgba(0, 0, 0, 0.55), 0 0 26px rgba(99, 102, 241, 0.14)";
+        }, 1200);
+      }
+
+      function showWakeupSpotlight(msgText, cb) {
+        var spot = document.getElementById("wakeupSpotlight");
+        var txt = document.getElementById("spotlightMsg");
+        if (!spot || !txt) {
+          if (cb) cb();
+          return;
+        }
+        txt.textContent = msgText;
+        spot.style.display = "flex";
+        setTimeout(function () {
+          spot.style.display = "none";
+          if (cb) cb();
+        }, 2000);
+      }
+
+      function readWakeupClock() {
+        var hrNode = document.getElementById("wakeupHourInput");
+        var mnNode = document.getElementById("wakeupMinInput");
+        var apNode = document.getElementById("wakeupAmPmInput");
+
+        var hr12 = hrNode ? parseInt(hrNode.value, 10) : 5;
+        var mn = mnNode ? parseInt(mnNode.value, 10) : 0;
+        var ap = apNode ? apNode.value : "AM";
+
+        if (isNaN(hr12) || hr12 < 1) hr12 = 1;
+        if (hr12 > 12) hr12 = 12;
+        if (isNaN(mn) || mn < 0) mn = 0;
+        if (mn > 59) mn = 59;
+
+        var hr24 = hr12 % 12;
+        if (ap === "PM") hr24 += 12;
+
+        return {
+          minsFromMidnight: hr24 * 60 + mn,
+          label: padTwo(hr12) + ":" + padTwo(mn) + " " + ap
+        };
+      }
+
+      function getWakeupMessage(info) {
+        var mins = info.minsFromMidnight;
+        var target = 300;
+        if (mins < target) {
+          var early = target - mins;
+          return "Awesome! You woke up " + early + " " + (early === 1 ? "min" : "mins") + " early.";
+        }
+        if (mins === target) return "Great! Right on schedule.";
+        if (mins <= 360) return "A bit late — no stress, let's roll.";
+        return "Not a problem at all! You still have plenty of hours today.";
+      }
+
+      function fmtHms(secVal) {
+        var safe = Math.max(0, secVal);
+        var hrs = Math.floor(safe / 3600);
+        var mins = Math.floor((safe % 3600) / 60);
+        var secs = safe % 60;
+        return padTwo(hrs) + ":" + padTwo(mins) + ":" + padTwo(secs);
+      }
+
+      function calcSecsUntilTarget(targetMinsFromMidnight) {
+        var now = new Date();
+        var nowSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        var targetSecs = targetMinsFromMidnight * 60;
+        var diff = targetSecs - nowSecs;
+        if (diff <= 0) diff += 86400;
+        return diff;
+      }
+
+      function drawWakeupClock() {
+        var disp = document.getElementById("wakeupCountdownDisplay");
+        if (disp) disp.textContent = fmtHms(wakeupSecsLeft);
+      }
+
+      function stopWakeupLoop() {
+        if (wakeupLoop) {
+          clearInterval(wakeupLoop);
+          wakeupLoop = null;
+        }
+        wakeupRunning = false;
+        var pBtn = document.getElementById("pauseWakeupTimerBtn");
+        if (pBtn) pBtn.textContent = "Pause";
+      }
+
+      function refreshWakeupPreview() {
+        var box = document.getElementById("wakeupPreviewBox");
+        var st = document.getElementById("wakeupTimerStatus");
+        var info = readWakeupClock();
+        if (!wakeupRunning && wakeupSecsLeft === 0) {
+          wakeupSecsLeft = calcSecsUntilTarget(info.minsFromMidnight);
+          drawWakeupClock();
+        }
+        if (st && !wakeupRunning) {
+          st.textContent = "Countdown to " + info.label;
+        }
+        if (box) {
+          box.textContent = "Selected: " + info.label + " — " + getWakeupMessage(info);
+        }
+      }
+
+      function startWakeupCountdown() {
+        var info = readWakeupClock();
+        stopWakeupLoop();
+        wakeupSecsLeft = calcSecsUntilTarget(info.minsFromMidnight);
+        drawWakeupClock();
+
+        var st = document.getElementById("wakeupTimerStatus");
+        if (st) st.textContent = "Counting down to " + info.label + "...";
+
+        wakeupRunning = true;
+        var pBtn = document.getElementById("pauseWakeupTimerBtn");
+        if (pBtn) pBtn.textContent = "Pause";
+
+        wakeupLoop = setInterval(function () {
+          if (!wakeupRunning) return;
+          wakeupSecsLeft = wakeupSecsLeft - 1;
+          drawWakeupClock();
+
+          if (wakeupSecsLeft <= 0) {
+            wakeupSecsLeft = 0;
+            drawWakeupClock();
+            stopWakeupLoop();
+            completeWakeup({
+              type: "logged",
+              timeLabel: info.label,
+              minutesFromMidnight: info.minsFromMidnight,
+              message: getWakeupMessage(info)
+            });
+          }
+        }, 1000);
+      }
+
+      function showWakeupStage() {
+        var chip = document.getElementById("stageChip");
+        var wStage = document.getElementById("wakeupStage");
+        var sStage = document.getElementById("studyStage");
+        if (chip) chip.textContent = "Step 1 · Wake-Up";
+        if (wStage) wStage.style.display = "block";
+        if (sStage) sStage.style.display = "none";
+        refreshWakeupPreview();
+      }
+
+      function showStudyStage(rec) {
+        stopWakeupLoop();
+        var chip = document.getElementById("stageChip");
+        var wStage = document.getElementById("wakeupStage");
+        var sStage = document.getElementById("studyStage");
+        var sum = document.getElementById("wakeupSummaryText");
+        if (chip) chip.textContent = "Step 2 · Study Plan";
+        if (wStage) wStage.style.display = "none";
+        if (sStage) sStage.style.display = "block";
+        if (sum && rec && rec.message) sum.textContent = rec.message;
+      }
+
+      function completeWakeup(rec) {
+        stopWakeupLoop();
+        finishIntroAndShowDesign();
+        writeStore(rec);
+        showWakeupSpotlight(rec.message, function () {
+          showStudyStage(rec);
+          flashMainCard();
+        });
+      }
+
+      function fmtClock(secVal) {
+        var safe = Math.max(0, secVal);
+        return padTwo(Math.floor(safe / 60)) + ":" + padTwo(safe % 60);
+      }
+
+      function drawClock() {
+        var el = document.getElementById("countdownDisplay");
+        if (el) el.textContent = fmtClock(leftSecs);
+      }
+
+      function syncFinishPromptState(mode) {
+        var fBtn = document.getElementById("finishBtn");
+        var nBox = document.getElementById("notYetBox");
+        var pLbl = document.getElementById("finishPromptLabel");
+        var rRow = document.getElementById("retryRow");
+
+        if (!fBtn || !nBox) return;
+
+        fBtn.classList.remove("is-ready");
+        fBtn.classList.remove("is-done");
+        nBox.classList.remove("is-active");
+        if (pLbl) pLbl.classList.remove("is-celebrate");
+
+        if (mode === "waiting") {
+          timerEndedPrompt = false;
+          isDone = false;
+          sessionCompleted = false;
+          fBtn.disabled = true;
+          fBtn.setAttribute("aria-disabled", "true");
+          if (pLbl) pLbl.textContent = "Finish unlocks only after full minutes complete (00:00)";
+          if (rRow) rRow.style.display = "none";
+        } else if (mode === "ask") {
+          timerEndedPrompt = true;
+          isDone = false;
+          sessionCompleted = true;
+          fBtn.disabled = false;
+          fBtn.setAttribute("aria-disabled", "false");
+          fBtn.classList.add("is-ready");
+          nBox.classList.add("is-active");
+          if (pLbl) {
+            pLbl.textContent = "Timer completed! Click Finish now!";
+            pLbl.classList.add("is-celebrate");
+          }
+          if (rRow) rRow.style.display = "none";
+        } else if (mode === "finished") {
+          timerEndedPrompt = false;
+          isDone = true;
+          sessionCompleted = true;
+          fBtn.disabled = true;
+          fBtn.setAttribute("aria-disabled", "true");
+          fBtn.classList.add("is-done");
+          if (pLbl) pLbl.textContent = "Step marked as finished!";
+          if (rRow) rRow.style.display = "none";
+        } else if (mode === "notYet") {
+          timerEndedPrompt = false;
+          isDone = false;
+          sessionCompleted = true;
+          fBtn.disabled = false;
+          fBtn.setAttribute("aria-disabled", "false");
+          fBtn.classList.add("is-ready");
+          if (pLbl) pLbl.textContent = "Take another shot or click Finish whenever ready";
+          if (rRow) rRow.style.display = "flex";
+        }
+      }
+
+      function setFeedback(msg, isWarn) {
+        var fbBox = document.getElementById("timerFeedback");
+        if (!fbBox) return;
+        fbBox.classList.remove("is-warn");
+        if (msg) {
+          fbBox.style.display = "block";
+          fbBox.textContent = msg;
+          if (isWarn) fbBox.classList.add("is-warn");
+        } else {
+          fbBox.style.display = "none";
+          fbBox.textContent = "";
+        }
+      }
+
+      function stopLoop() {
+        if (timerLoop) {
+          clearInterval(timerLoop);
+          timerLoop = null;
+        }
+        isRunning = false;
+        var pBtn = document.getElementById("pauseResumeBtn");
+        if (pBtn) pBtn.textContent = "Resume";
+      }
+
+      function runTimer(rawTitle, rawMins, keepCompletedState) {
+        stopLoop();
+        var cleaned = rawTitle ? String(rawTitle).replace(/^\s+|\s+$/g, "") : "";
+        taskLabel = cleaned || "Focus Session";
+
+        var mins = parseInt(rawMins, 10);
+        if (isNaN(mins) || mins < 1) mins = 25;
+        if (mins > 240) mins = 240;
+
+        totalSecs = mins * 60;
+        leftSecs = totalSecs;
+
+        var lbl = document.getElementById("activeStepLabel");
+        if (lbl) lbl.textContent = "Active: " + taskLabel + " (" + mins + " min)";
+
+        drawClock();
+        setFeedback("", false);
+        if (!keepCompletedState) {
+          syncFinishPromptState("waiting");
+        }
+
+        isRunning = true;
+        var pBtn = document.getElementById("pauseResumeBtn");
+        if (pBtn) pBtn.textContent = "Pause";
+
+        timerLoop = setInterval(function () {
+          if (!isRunning) return;
+          leftSecs = leftSecs - 1;
+          drawClock();
+
+          if (leftSecs <= 0) {
+            leftSecs = 0;
+            drawClock();
+            stopLoop();
+            syncFinishPromptState("ask");
+            setFeedback('"' + taskLabel + '" timer reached 00:00 — Finish ya illaiya?', false);
+          }
+        }, 1000);
+      }
+
+      function bindClick(id, fn) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.onclick = fn;
+        el.addEventListener("click", fn);
+      }
+
+      var presetBtns = document.querySelectorAll(".preset-chip");
+      for (var pIdx = 0; pIdx < presetBtns.length; pIdx++) {
+        presetBtns[pIdx].addEventListener("click", function () {
+          var hInp = document.getElementById("wakeupHourInput");
+          var mInp = document.getElementById("wakeupMinInput");
+          var aSel = document.getElementById("wakeupAmPmInput");
+          if (hInp) hInp.value = this.getAttribute("data-h") || "05";
+          if (mInp) mInp.value = this.getAttribute("data-m") || "00";
+          if (aSel) aSel.value = this.getAttribute("data-ap") || "AM";
+          wakeupSecsLeft = 0;
+          wakeupRunning = false;
+          refreshWakeupPreview();
+        });
+      }
+
+      var hrWatch = document.getElementById("wakeupHourInput");
+      var mnWatch = document.getElementById("wakeupMinInput");
+      var apWatch = document.getElementById("wakeupAmPmInput");
+      if (hrWatch) hrWatch.addEventListener("input", function () {
+        wakeupSecsLeft = 0;
+        wakeupRunning = false;
+        refreshWakeupPreview();
+      });
+      if (mnWatch) mnWatch.addEventListener("input", function () {
+        wakeupSecsLeft = 0;
+        wakeupRunning = false;
+        refreshWakeupPreview();
+      });
+      if (apWatch) apWatch.addEventListener("change", function () {
+        wakeupSecsLeft = 0;
+        wakeupRunning = false;
+        refreshWakeupPreview();
+      });
+
+      bindClick("startWakeupTimerBtn", startWakeupCountdown);
+      bindClick("pauseWakeupTimerBtn", function () {
+        if (wakeupSecsLeft <= 0 && !wakeupRunning) return;
+        wakeupRunning = !wakeupRunning;
+        var pBtn = document.getElementById("pauseWakeupTimerBtn");
+        if (pBtn) pBtn.textContent = wakeupRunning ? "Pause" : "Resume";
+      });
+      bindClick("awakeNowBtn", function () {
+        var info = readWakeupClock();
+        completeWakeup({
+          type: "logged",
+          timeLabel: info.label,
+          minutesFromMidnight: info.minsFromMidnight,
+          message: getWakeupMessage(info)
+        });
+      });
+
+      bindClick("enterFromPurposeBtn", finishIntroAndShowDesign);
+      bindClick("saveWakeupBtn", function () {
+        var info = readWakeupClock();
+        completeWakeup({
+          type: "logged",
+          timeLabel: info.label,
+          minutesFromMidnight: info.minsFromMidnight,
+          message: getWakeupMessage(info)
+        });
+      });
+      bindClick("skipWakeupBtn", function () {
+        completeWakeup({
+          type: "skipped",
+          message: "Wake-up check skipped for today — ready to study."
+        });
+      });
+      bindClick("resetTodayBtn1", function () {
+        finishIntroAndShowDesign();
+        clearStore();
+        wakeupSecsLeft = 0;
+        wakeupRunning = false;
+        showWakeupStage();
+      });
+      bindClick("resetTodayBtn2", function () {
+        finishIntroAndShowDesign();
+        clearStore();
+        wakeupSecsLeft = 0;
+        wakeupRunning = false;
+        showWakeupStage();
+      });
+      bindClick("startStepBtn", function () {
+        var nEl = document.getElementById("stepNameInput");
+        var mEl = document.getElementById("stepMinutesInput");
+        runTimer(nEl ? nEl.value : "", mEl ? mEl.value : 25, false);
+      });
+
+      bindClick("pauseResumeBtn", function () {
+        if (isDone || leftSecs <= 0) return;
+        if (isRunning) {
+          isRunning = false;
+          var pBtn = document.getElementById("pauseResumeBtn");
+          if (pBtn) pBtn.textContent = "Resume";
+          setFeedback("Study time is not over", true);
+        } else {
+          isRunning = true;
+          var pBtn2 = document.getElementById("pauseResumeBtn");
+          if (pBtn2) pBtn2.textContent = "Pause";
+          setFeedback("", false);
+        }
+      });
+
+      bindClick("restartTimerBtn", function () {
+        var nEl = document.getElementById("stepNameInput");
+        var mEl = document.getElementById("stepMinutesInput");
+        var currentTitle = (nEl && nEl.value && nEl.value.trim()) ? nEl.value.trim() : taskLabel;
+        var currentMins = mEl ? parseInt(mEl.value, 10) : Math.round(totalSecs / 60);
+        if (isNaN(currentMins) || currentMins < 1) currentMins = 25;
+        runTimer(currentTitle, currentMins, false);
+      });
+
+      bindClick("finishBtn", function () {
+        if (isDone || !sessionCompleted || leftSecs > 0) return;
+        stopLoop();
+        flashMainCard();
+        syncFinishPromptState("finished");
+        setFeedback('Completed "' + taskLabel + '". Solid momentum!', false);
+
+        var list = document.getElementById("completedList");
+        if (list) {
+          var row = document.createElement("div");
+          row.className = "completed-item";
+          var s1 = document.createElement("span");
+          s1.textContent = taskLabel;
+          var s2 = document.createElement("span");
+          s2.textContent = "Finished";
+          row.appendChild(s1);
+          row.appendChild(s2);
+          list.insertBefore(row, list.firstChild);
+        }
+        var nEl = document.getElementById("stepNameInput");
+        if (nEl) nEl.value = "";
+      });
+      bindClick("notYetBox", function () {
+        if (!timerEndedPrompt || isDone || !sessionCompleted) return;
+        syncFinishPromptState("notYet");
+        setFeedback("Not yet — you still have more time. Take another shot!", false);
+      });
+      bindClick("retryBtn", function () {
+        var rEl = document.getElementById("retryMinutesInput");
+        var rMins = rEl ? parseInt(rEl.value, 10) : 15;
+        if (isNaN(rMins) || rMins < 1) rMins = 15;
+        runTimer(taskLabel, rMins, false);
+      });
+
+      var dotsBox = document.getElementById("dotsLayer");
+      var dotCols = new Array("#38bdf8", "#facc15", "#c084fc", "#f472b6", "#34d399", "#fb923c");
+      if (dotsBox) {
+        for (var i = 0; i < 45; i++) {
+          var dot = document.createElement("span");
+          dot.className = "color-dot";
+          var sz = (Math.random() * 3.2 + 2.2).toFixed(1);
+          var tint = dotCols[i % dotCols.length];
+          var glowPx = (Number(sz) * 4.5).toFixed(1);
+
+          dot.style.width = sz + "px";
+          dot.style.height = sz + "px";
+          dot.style.left = (Math.random() * 98).toFixed(2) + "%";
+          dot.style.top = (Math.random() * 98).toFixed(2) + "%";
+          dot.style.backgroundColor = tint;
+          dot.style.boxShadow = "0 0 " + glowPx + "px " + tint;
+          dot.style.setProperty("--dx1", ((Math.random() - 0.5) * 30).toFixed(0) + "px");
+          dot.style.setProperty("--dy1", ((Math.random() - 0.5) * 30).toFixed(0) + "px");
+          dot.style.setProperty("--dx2", ((Math.random() - 0.5) * 34).toFixed(0) + "px");
+          dot.style.setProperty("--dy2", ((Math.random() - 0.5) * 34).toFixed(0) + "px");
+          dot.style.setProperty("--dx3", ((Math.random() - 0.5) * 26).toFixed(0) + "px");
+          dot.style.setProperty("--dy3", ((Math.random() - 0.5) * 26).toFixed(0) + "px");
+          dot.style.setProperty("--dur", (Math.random() * 1.8 + 1.6).toFixed(1) + "s");
+          dot.style.setProperty("--delay", (Math.random() * 2.5).toFixed(1) + "s");
+          dotsBox.appendChild(dot);
+        }
+      }
+
+      var smokeCvs = document.getElementById("smokeCanvas");
+      if (smokeCvs && smokeCvs.getContext) {
+        var ctx = smokeCvs.getContext("2d");
+        smokeCvs.width = window.innerWidth;
+        smokeCvs.height = window.innerHeight;
+        window.addEventListener("resize", function () {
+          smokeCvs.width = window.innerWidth;
+          smokeCvs.height = window.innerHeight;
+        });
+
+        var tendrils = new Array();
+        var lx = null;
+        var ly = null;
+        var lTime = 0;
+        var cCursor = 0;
+        var tick = 0;
+
+        function mixCh(a, b, t) {
+          return Math.round(a + (b - a) * t);
+        }
+
+        function getRgb(pos) {
+          var pal = new Array(
+            new Array(14, 165, 233),
+            new Array(168, 85, 247),
+            new Array(236, 72, 153),
+            new Array(16, 185, 129),
+            new Array(245, 158, 11),
+            new Array(59, 130, 246)
+          );
+          var n = pal.length;
+          var p = ((pos % n) + n) % n;
+          var i1 = Math.floor(p);
+          var i2 = (i1 + 1) % n;
+          var f = p - i1;
+          return new Array(
+            mixCh(pal[i1][0], pal[i2][0], f),
+            mixCh(pal[i1][1], pal[i2][1], f),
+            mixCh(pal[i1][2], pal[i2][2], f)
+          );
+        }
+
+        function spawnSmoke(x, y, vx, vy) {
+          if (tendrils.length >= 40) tendrils.shift();
+          cCursor = cCursor + 0.08;
+          var rgb = getRgb(cCursor);
+          var pts = new Array();
+          pts.push({ x: x, y: y });
+          tendrils.push({
+            pts: pts,
+            maxPts: Math.floor(Math.random() * 6) + 12,
+            vx: vx * 0.25 + (Math.random() - 0.5) * 1.4,
+            vy: vy * 0.25 + (Math.random() - 0.5) * 1.4 - 0.35,
+            dir: Math.random() > 0.5 ? 1 : -1,
+            curl: Math.random() * 0.07 + 0.04,
+            w: Math.random() * 2.5 + 1.8,
+            a: Math.random() * 0.32 + 0.28,
+            fade: 0.0042,
+            rgb: rgb
+          });
+        }
+
+        function moveSmoke(x, y) {
+          var now = performance.now();
+          if (now - lTime < 16) return;
+          if (lx !== null && ly !== null) {
+            var dx = x - lx;
+            var dy = y - ly;
+            var dist = Math.hypot(dx, dy);
+            if (dist < 12) return;
+            var steps = Math.min(Math.ceil(dist / 12), 4);
+            for (var s = 1; s <= steps; s++) {
+              var r = s / steps;
+              spawnSmoke(lx + dx * r, ly + dy * r, dx * 0.2, dy * 0.2);
+            }
+          } else {
+            spawnSmoke(x, y, 0, 0);
+          }
+          lx = x;
+          ly = y;
+          lTime = now;
+        }
+
+        window.addEventListener("pointerdown", function (e) {
+          lx = e.clientX;
+          ly = e.clientY;
+          lTime = performance.now();
+          spawnSmoke(lx, ly, 0, 0);
+        });
+        window.addEventListener("pointermove", function (e) {
+          moveSmoke(e.clientX, e.clientY);
+        });
+        window.addEventListener("pointerup", function () {
+          lx = null;
+          ly = null;
+        });
+
+        (function animSmoke() {
+          tick = tick + 0.025;
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.11)";
+          ctx.fillRect(0, 0, smokeCvs.width, smokeCvs.height);
+
+          ctx.globalCompositeOperation = "screen";
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          for (var idx = tendrils.length - 1; idx >= 0; idx--) {
+            var td = tendrils[idx];
+            var tip = td.pts[td.pts.length - 1];
+            var wave = Math.sin(tick * 2.2 + tip.y * 0.015) * td.curl * td.dir;
+            var cVal = Math.cos(wave);
+            var sVal = Math.sin(wave);
+
+            td.vx = (td.vx * cVal - td.vy * sVal) * 0.95;
+            td.vy = (td.vx * sVal + td.vy * cVal) * 0.95 - 0.02;
+            td.pts.push({ x: tip.x + td.vx, y: tip.y + td.vy });
+            if (td.pts.length > td.maxPts) td.pts.shift();
+
+            td.a = td.a - td.fade;
+            td.w = td.w + 0.045;
+            if (td.a <= 0 || td.pts.length < 2) {
+              tendrils.splice(idx, 1);
+              continue;
+            }
+
+            var rgb = td.rgb;
+            for (var p = 1; p < td.pts.length; p++) {
+              var prev = td.pts[p - 1];
+              var curr = td.pts[p];
+              var frac = p / td.pts.length;
+              ctx.beginPath();
+              ctx.moveTo(prev.x, prev.y);
+              ctx.lineTo(curr.x, curr.y);
+              ctx.strokeStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (td.a * frac) + ")";
+              ctx.lineWidth = td.w * (0.45 + frac * 0.85);
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(animSmoke);
+        })();
+      }
+
+      var dateEl = document.getElementById("todayDateLabel");
+      if (dateEl) dateEl.textContent = dayStamp;
+
+      var existing = readStore();
+      if (existing) showStudyStage(existing);
+      else showWakeupStage();
+
+      drawClock();
+      syncFinishPromptState("waiting");
+    })();
+  </script>
+</body>
+</html>
